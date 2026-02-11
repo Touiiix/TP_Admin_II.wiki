@@ -26,9 +26,10 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
 **hello-world:latest** l'image provient de **library/hello-world**
 5. Quelle commande le container a-t-il exécuté?  
+**/hello**
 
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
-
+**Oui elles sont affichées en clair sur l'application**
 ### 1.3. Les images 
 
 1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
