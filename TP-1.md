@@ -25,7 +25,8 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 **Exited**
 4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
 **hello-world:latest** l'image provient de **library/hello-world**
-5. Quelle commande le container a-t-il exécuté? 
+5. Quelle commande le container a-t-il exécuté?  
+
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
 
 ### 1.3. Les images 
