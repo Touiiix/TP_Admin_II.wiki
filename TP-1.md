@@ -32,26 +32,43 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 **Oui elles sont affichées en clair sur l'application**
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?  
+Je vois un tableau avec comme informations : l'image, l'identifiant, le stockage utilisé par l'image, la taille du contenu en kB et une colonne extra.  
+L'image est une sorte de template du programme alors que le conteneur est est une instance de l'image.
+
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
-3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+La différence est que dans l'interface graphique il y a le temps écoulé depuis la création de l'image, il n'y a pas la colonne extra et il n'y a pas la taille du contenu. On trouve seulement l'espace de stockage utilisé par l'image.
+
+3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque!  
+La commande est `docker rmi "nom de l'image"` ou bien si l'image est utilisée par un conteneur `docker rmi -f "nom de l'image"`
 
 ## 2. Utiliser un container
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus?  
+l'option `i` permet d'envoyer des commandes au conteneur et l'option `t` permet de connecter le terminal utilisé a l'entrée et la sortie du conteneur. Cela permet d'utilisé le conteneur comme si c'etait un cmd classique.  
+
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
-4. Avec quel utilisateur êtes-vous loggé? 
+la commande `bash`  
+
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs?  
+Il y a le processus `bash` avec le PID 1 et il y a le processus `ps aux` avec le PID 10  
+
+4. Avec quel utilisateur êtes-vous loggé?  
+L'utilisateur root est loggé  
+
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+Oui le container a accès a internet car quand je fais apt update il y a des updates qui se font. Le resolveur est 192.168.65.7  
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
+L'adresse IP est 172.17.0.2  
+ 
 2.  Votre container a-t'il des **ports** ouverts?  
-
+Non aucun port n'est ouvert.
 
 ### 2.3. Faire tourner un service dans un container
 
