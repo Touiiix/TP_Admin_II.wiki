@@ -75,11 +75,16 @@ Non aucun port n'est ouvert.
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+Le serveur utilise le port 80 en tcp.  
+<img width="1510" height="100" alt="image" src="https://github.com/user-attachments/assets/fdf2f0f9-3b33-4abe-88fa-f89574da0381" />  
+Apres avoir fait la commande `docker run -p80:80 --name mon-serveur-web nginx` le port de la machine est lié au port du conteneur. Le serveur est bien accessible depuis mon ordinateur.  
+<img width="1670" height="125" alt="image" src="https://github.com/user-attachments/assets/3d8c78e1-e9b7-4ce9-96fc-889c3cba26ee" />
 
 
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
+<img width="2396" height="529" alt="image" src="https://github.com/user-attachments/assets/6260ed28-d9c3-419d-b672-d6b58573789e" />
 
 
 ### 3.2. Créer une image sur base d'un Dockerfile
