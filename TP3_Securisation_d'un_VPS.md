@@ -10,17 +10,23 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
 - [x] Mettre à jour le système d'exploitation  
-`sudo apt update && sudo apt upgrade`
+`sudo apt update && sudo apt upgrade`  
 cette commande met a jour debian
-- [ ] Modifier le port d'écoute SSH par défaut.  
-`sudo nano /etc/ssh/sshd_config`
-cette commande permet de rentrer dans le fichier de configuration ssh.
+- [x] Modifier le port d'écoute SSH par défaut.  
+`sudo nano /etc/ssh/sshd_config`  
+cette commande permet de rentrer dans le fichier de configuration ssh.  
 `#Port 22
 #AddressFamily any
-#ListenAddress 0.0.0.0`
-voici ce qu'on trouve dans le fichier de configuration il suffit de changer le nombre a coté du mot port et de mettre un port plus sécurisé.
-- [ ] Créer un utilisateur avec des droits restreints
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
+#ListenAddress 0.0.0.0`  
+voici ce qu'on trouve dans le fichier de configuration il suffit d'enlever le commentaire et de modifier le port en un plus sécurisé.  
+- [x] Créer un utilisateur avec des droits restreints  
+`sudo adduser username`  
+Cette commande crée un nouvel utilisateur.  
+`sudo usermod -aG sudo username`&`sudo usermod -aG docker username`  
+Ces 2 commandes permettent d'ajouter l'utilisateur au groupe _sudo_ et au groupe _docker_. Ensuite on s'assure qu'on arrive a se connecter au nouvel utilisateur en sortant du vps et en se reconnectant au nouvel utilisateur.  
+- [ ] Désactiver l'accès SSH de l'utilisateur ```root```  
+`sudo nano /etc/ssh/sshd_config`  
+On rentre dans le fichier de configuration. on cherche la ligne `PermitRootLogin` on change son état a no et on enlève le commentaire.
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
