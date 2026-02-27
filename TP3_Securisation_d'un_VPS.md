@@ -40,7 +40,19 @@ Ces 2 commandes permettent d'ajouter l'utilisateur au groupe _sudo_ et au groupe
 sudo nano /etc/ssh/sshd_config
 ```    
 On rentre dans le fichier de configuration. on cherche la ligne `PermitRootLogin` on change son état a no et on enlève le commentaire.
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [x] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)  
+```console
+sudo apt install ufw
+sudo ufw status
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo allow portSSH/tcp
+sudo allow 53/tcp
+sudo allow 53/udp
+```
+D'abord j'installe ufw qui permet de setup le pare-feu. Ensuite, je regarde le status pour voir si le pare-feu est bien éteint.  
+Pour les ports j'empeche d'abord quoi que ce soit de rentrer sur n'importe quel port et j'authorise tout a sortir de n'importe ou.  
+J'authorise mon port ssh a communiquer. J'authorise aussi le port 53 a communiquer pour le dns.
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 
