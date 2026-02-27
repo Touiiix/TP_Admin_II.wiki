@@ -31,7 +31,8 @@ sudo adduser username
 ```  
 Cette commande crée un nouvel utilisateur.  
 ```console
-sudo usermod -aG sudo username`&`sudo usermod -aG docker username
+sudo usermod -aG sudo username
+sudo usermod -aG docker username
 ```  
 Ces 2 commandes permettent d'ajouter l'utilisateur au groupe _sudo_ et au groupe _docker_. Ensuite on s'assure qu'on arrive a se connecter au nouvel utilisateur en sortant du vps et en se reconnectant au nouvel utilisateur.  
 - [x] Désactiver l'accès SSH de l'utilisateur ```root```  
