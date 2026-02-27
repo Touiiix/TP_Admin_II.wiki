@@ -53,8 +53,19 @@ sudo allow 53/udp
 D'abord j'installe ufw qui permet de setup le pare-feu. Ensuite, je regarde le status pour voir si le pare-feu est bien éteint.  
 Pour les ports j'empeche d'abord quoi que ce soit de rentrer sur n'importe quel port et j'authorise tout a sortir de n'importe ou.  
 J'authorise mon port ssh a communiquer. J'authorise aussi le port 53 a communiquer pour le dns.
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [x] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+```console
+[DEFAULT]
+bantime = 20m
+findtime = 10m
+maxretry = 5
 
+[sshd]
+enabled = true
+port = 62820
+filter = sshd
+backend = systemd
+```
 
 ## 2. Mise en place de l'authentification SSH par clé
 
